@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Feed Keyword Filter</h1>
+    <label class="switch" title="Turn filtering on/off">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
+  </header>
+
+  <div class="add">
+    <input id="kw" type="text" placeholder="Add keyword, e.g. spoilers" autocomplete="off">
+    <button id="addBtn">Add</button>
+  </div>
+  <p class="hint">Not case-sensitive. Separate several with commas: <code>spoilers, taylor swift, nba</code></p>
+
+  <ul id="list"></ul>
+  <p id="empty" class="hint">No keywords yet.</p>
+
+  <div class="opts">
+    <label>When matched
+      <select id="mode">
+        <option value="hide">Hide completely</option>
+        <option value="blur">Blur (click to reveal)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="wholeWord"> Match whole words only</label>
+  </div>
+
+  <footer id="count"></footer>
+
+  <section id="support" class="support" hidden>
+    <div class="support-title">Support the developer</div>
+    <div class="support-main">
+      <div class="support-links">
+        <a id="squareLink" class="btn" href="#" target="_blank" rel="noopener" hidden>&#128179; Donate (card)</a>
+        <a id="coffeeLink" class="btn" href="#" target="_blank" rel="noopener" hidden>&#9749; Buy me a coffee</a>
+        <a id="githubLink" class="btn ghost" href="#" target="_blank" rel="noopener" hidden>&#128025; GitHub</a>
+        <a id="feedback" class="btn ghost" href="#" target="_blank" rel="noopener" hidden>&#9993; Send a suggestion</a>
+      </div>
+    </div>
+    <div id="btcRow" class="copyrow" hidden>
+      <span class="label">Bitcoin address</span>
+      <div class="addr"><code id="btcAddr"></code><button id="copyBtc" type="button">Copy</button></div>
+    </div>
+  </section>
+  <script src="popup.js"></script>
+</body>
+</html>
