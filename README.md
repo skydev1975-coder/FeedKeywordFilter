@@ -82,6 +82,7 @@ Add the URL pattern to `content_scripts.matches` in `manifest.json` and, if need
 
 ## Changelog
 
+- **1.4.7:** manifest description no longer uses a specific game as its example; removed a built-in keyword shortcut.
 - **1.4.6:** donation section simplified: removed the QR code, Cash App and Lightning links; added Buy Me a Coffee.
 - **1.4.5:** Firefox minimum version raised to 140 (needed for the no-data-collection declaration), which clears the two Mozilla validation warnings.
 - **1.4.4:** suggestions email and privacy contact added.
