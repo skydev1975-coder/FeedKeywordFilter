@@ -1,7 +1,0 @@
-[data-fkf="hide"] { display: none !important; }
-[data-fkf="blur"] {
-  filter: blur(18px) grayscale(1) !important;
-  opacity: 0.55 !important;
-  cursor: pointer !important;
-  user-select: none !important;
-}
