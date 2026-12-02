@@ -80,6 +80,10 @@ No data is collected, sold or shared. Your keywords and settings stay in your br
 
 Add the URL pattern to `content_scripts.matches` in `manifest.json` and, if needed, a selector for one feed item in the `SITES` map at the top of `content.js`. Set the developer links in the `CONFIG` block at the top of `popup.js`.
 
+## License
+
+Released under the [MIT License](LICENSE).
+
 ## Changelog
 
 - **1.4.7:** manifest description no longer uses a specific game as its example; removed a built-in keyword shortcut.
