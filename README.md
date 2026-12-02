@@ -10,7 +10,7 @@ Feed Keyword Filter is being submitted to the **Chrome Web Store** and **Firefox
 
 **Sites:** Reddit and YouTube.
 
-**Operating systems:** Windows, macOS and Linux. The extension is plain JavaScript, HTML and CSS with nothing specific to one operating system, so the same package should run on all three (tested on Windows and Linux). See [Linux](#linux) below.
+**Operating systems:** Windows, macOS and Linux. The extension is plain JavaScript, HTML and CSS with nothing specific to one operating system, so the same package should run on all three (tested on Windows and Linux). See [Linux](#linux) and [macOS](#macos) below.
 
 | Browser | Support |
 |---|---|
@@ -20,7 +20,8 @@ Feed Keyword Filter is being submitted to the **Chrome Web Store** and **Firefox
 | Chromium (Linux) | Supported (automated checks pass: keyword filtering on Reddit and YouTube pages, popup, blur mode, on/off switch) |
 | Microsoft Edge (Windows, macOS, Linux) | Should work (Chromium, same package) |
 | Opera, Vivaldi | Should work (Chromium, same package) |
-| Safari | Not supported |
+| Chrome, Brave, Edge, Opera, Vivaldi, Firefox on macOS | Should work (same package, not tested on a Mac) |
+| Safari (macOS and iOS) | Not supported (it needs a separate conversion through Apple's tools) |
 | Chrome, Edge, Brave on Android or iOS | Not supported (these mobile browsers don't run extensions) |
 | Firefox for Android | Not yet tested |
 
@@ -81,6 +82,34 @@ If the folder picker can't see your folder, the browser is probably sandboxed (S
 - **Quick test:** `about:debugging#/runtime/this-firefox` then **Load Temporary Add-on...** works on any Firefox, until you restart it.
 - **Permanent unsigned install:** only on Firefox Developer Edition, Nightly or ESR (steps in the Firefox section above). Some distributions, including Ubuntu with its Snap package, ship the regular release build of Firefox, which cannot turn signature checking off. There, use the temporary install, or install Developer Edition or ESR from Mozilla.
 - Firefox must be version 140 or newer. Older packages from a distribution's repository may be too old.
+
+### macOS
+
+The steps above work the same on a Mac, since the package is identical. This has not been tested on macOS, so tell me on GitHub if something here doesn't match what you see.
+
+**Get the files**
+
+Double-click the downloaded ZIP in Finder to extract it, or run this in Terminal:
+
+```bash
+unzip feed-keyword-filter.zip -d feed-keyword-filter
+```
+
+Make sure `manifest.json` sits directly inside the folder you load, and keep that folder in place, because the browser reads the extension from it. Don't leave it in a folder you clear out regularly, such as Downloads.
+
+**Chrome, Brave, Edge, Opera and Vivaldi**
+
+Follow the Chromium steps above: open the extensions page, turn on **Developer mode**, click **Load unpacked** and pick the folder.
+
+**Firefox**
+
+- **Quick test:** `about:debugging#/runtime/this-firefox` then **Load Temporary Add-on...** works on any Firefox, until you restart it.
+- **Permanent unsigned install:** only on Firefox Developer Edition or Nightly (steps in the Firefox section above). The regular Firefox download can't turn signature checking off.
+- Firefox must be version 140 or newer.
+
+**Safari**
+
+Not supported. Safari only runs extensions packaged as Mac apps, which would need a separate conversion with Apple's developer tools.
 
 ## Use
 
