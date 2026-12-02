@@ -121,12 +121,13 @@ Options in the popup:
 - **When matched:** hide completely, or blur and click to reveal.
 - **Match whole words only:** stops short keywords from hiding unrelated posts.
 - **On/off switch:** turns filtering on or off.
+- **Check for updates:** shows your version and checks GitHub for a newer release. Store installs update by themselves; this is mainly for copies installed from GitHub.
 
 Matching is not case-sensitive. A multi-word keyword like "taylor swift" also matches "taylor-swift" and "taylorswift". With whole-word matching on, a keyword still matches when followed by a number or roman numeral, and when it starts a subreddit name.
 
 ## Support and feedback
 
-Free to use. If it helps you, the popup has optional donation links (card, Buy Me a Coffee and Bitcoin). Suggestions and bug reports are welcome by email at skyDev (see antiripple.github.io) or as a GitHub issue on this repository.
+Free to use. If it helps you, the popup has optional donation links (card, Buy Me a Coffee and Bitcoin). Suggestions and bug reports are welcome as a [GitHub issue](https://github.com/skydev1975-coder/FeedKeywordFilter/issues) on this repository.
 
 ## Privacy
 
@@ -138,6 +139,7 @@ Add the URL pattern to `content_scripts.matches` in `manifest.json` and, if need
 
 ## Changelog
 
+- **1.4.8:** "Check for updates" button in the popup; "Send a suggestion" now opens GitHub Issues instead of email.
 - **1.4.7:** manifest description no longer uses a specific game as its example; removed a built-in keyword shortcut.
 - **1.4.6:** donation section simplified: removed the QR code, Cash App and Lightning links; added Buy Me a Coffee.
 - **1.4.5:** Firefox minimum version raised to 140 (needed for the no-data-collection declaration), which clears the two Mozilla validation warnings.
