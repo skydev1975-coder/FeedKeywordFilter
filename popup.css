@@ -42,3 +42,10 @@ footer { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); co
 .addr { display: flex; gap: 6px; align-items: center; }
 .addr code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .addr button { padding: 3px 8px; }
+
+.update { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; }
+.update .ver { color:var(--muted); font-size:11.5px; }
+button.ghost { background:var(--chip); color:var(--fg); padding:4px 10px; font-size:12px; }
+button.ghost:disabled { opacity:.6; cursor:default; }
+.upd-msg { margin-top:4px; }
+.upd-msg a { color:var(--accent); font-weight:600; }
