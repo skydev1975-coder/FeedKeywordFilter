@@ -10,12 +10,15 @@ Feed Keyword Filter is being submitted to the **Chrome Web Store** and **Firefox
 
 **Sites:** Reddit and YouTube.
 
+**Operating systems:** Windows, macOS and Linux. The extension is plain JavaScript, HTML and CSS with nothing specific to one operating system, so the same package should run on all three (tested on Windows and Linux). See [Linux](#linux) below.
+
 | Browser | Support |
 |---|---|
 | Google Chrome | Supported (tested) |
 | Brave | Supported (tested) |
-| Mozilla Firefox 140+ (desktop) | Supported (tested on Firefox Developer Edition) |
-| Microsoft Edge | Should work (Chromium, same package) |
+| Mozilla Firefox 140+ (desktop) | Supported (tested on Firefox Developer Edition on Windows) |
+| Chromium (Linux) | Supported (automated checks pass: keyword filtering on Reddit and YouTube pages, popup, blur mode, on/off switch) |
+| Microsoft Edge (Windows, macOS, Linux) | Should work (Chromium, same package) |
 | Opera, Vivaldi | Should work (Chromium, same package) |
 | Safari | Not supported |
 | Chrome, Edge, Brave on Android or iOS | Not supported (these mobile browsers don't run extensions) |
@@ -55,6 +58,30 @@ Regular Firefox only runs extensions signed by Mozilla, so there are two options
 
 If nothing gets filtered in Firefox, open `about:addons`, click Feed Keyword Filter, then **Permissions**, and allow access to reddit.com and youtube.com.
 
+### Linux
+
+The steps above work the same on Linux, since the package is identical. Here is what is specific to Linux.
+
+**Get the files**
+
+```bash
+unzip feed-keyword-filter.zip -d feed-keyword-filter
+```
+
+You can also use your file manager's "Extract" option. Make sure `manifest.json` sits directly inside the folder you load, and keep that folder in place, because the browser reads the extension from it.
+
+**Chrome, Chromium, Brave, Edge, Opera and Vivaldi**
+
+Follow the Chromium steps above: open the extensions page, turn on **Developer mode**, click **Load unpacked** and pick the folder. The address-bar links (`chrome://extensions`, `brave://extensions` and so on) are the same on Linux.
+
+If the folder picker can't see your folder, the browser is probably sandboxed (Snap and Flatpak packages often are). Move the extension folder somewhere visible inside your home directory, such as `~/Documents/feed-keyword-filter`, not a hidden folder, `/opt` or `/tmp`.
+
+**Firefox**
+
+- **Quick test:** `about:debugging#/runtime/this-firefox` then **Load Temporary Add-on...** works on any Firefox, until you restart it.
+- **Permanent unsigned install:** only on Firefox Developer Edition, Nightly or ESR (steps in the Firefox section above). Some distributions, including Ubuntu with its Snap package, ship the regular release build of Firefox, which cannot turn signature checking off. There, use the temporary install, or install Developer Edition or ESR from Mozilla.
+- Firefox must be version 140 or newer. Older packages from a distribution's repository may be too old.
+
 ## Use
 
 1. Click the toolbar icon.
@@ -79,10 +106,6 @@ No data is collected, sold or shared. Your keywords and settings stay in your br
 ## For developers: add more sites
 
 Add the URL pattern to `content_scripts.matches` in `manifest.json` and, if needed, a selector for one feed item in the `SITES` map at the top of `content.js`. Set the developer links in the `CONFIG` block at the top of `popup.js`.
-
-## License
-
-Released under the [MIT License](LICENSE).
 
 ## Changelog
 
