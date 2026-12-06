@@ -153,6 +153,10 @@ Add the URL pattern to `content_scripts.matches` in `manifest.json` and, if need
 - **1.2.0:** "Send a suggestion" email link and Bitcoin address with a copy button; Firefox data-collection declaration.
 - **1.1.0:** whole-word matching improved (keywords followed by numbers or roman numerals, subreddit names); Reddit matching also checks post links and the "Recent posts" sidebar.
 
+## Anti Ripple has moved
+
+The Anti Ripple website moved from Wix to GitHub Pages. Its new home is **[antiripple.github.io](https://antiripple.github.io)**, where you'll find every skyDev app, project pages and support links. The old Wix address forwards there.
+
 ---
 
-<sub>Made by **skyDev** · [Anti Ripple](https://headless-xupsneyicnd-antiripple-140a.wix-site-host.com) · [Project page](https://headless-xupsneyicnd-antiripple-140a.wix-site-host.com/apps/feed-keyword-filter.html) · [Support skyDev](https://headless-xupsneyicnd-antiripple-140a.wix-site-host.com/support.html)</sub>
+<sub>Made by **skyDev** · [Anti Ripple](https://antiripple.github.io) · [Project page](https://antiripple.github.io/apps/feed-keyword-filter.html) · [Support skyDev](https://antiripple.github.io/support.html)</sub>
