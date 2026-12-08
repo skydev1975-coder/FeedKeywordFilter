@@ -2,6 +2,12 @@
 
 Hides posts and videos in your **Reddit** and **YouTube** feeds that mention keywords you choose (spoilers, a celebrity, a team, a topic you're tired of). Everything runs locally in your browser. Nothing is collected or sent anywhere.
 
+## Demo
+
+<a href="https://antiripple.github.io/apps/feed-keyword-filter.html"><img src="https://antiripple.github.io/assets/video/FeedKeywordFilter_demo.jpg" width="240" alt="Watch the 26-second demo"></a>
+
+▶ [Watch the 26-second demo](https://antiripple.github.io/assets/video/FeedKeywordFilter_demo.mp4)
+
 ## Status
 
 Feed Keyword Filter is being submitted to the **Chrome Web Store** and **Firefox Add-ons**, with approval expected soon. Once it is approved, install it from the store with one click and it will update automatically. Until then, you can install it from this page using the steps below.
@@ -125,9 +131,15 @@ Options in the popup:
 
 Matching is not case-sensitive. A multi-word keyword like "taylor swift" also matches "taylor-swift" and "taylorswift". With whole-word matching on, a keyword still matches when followed by a number or roman numeral, and when it starts a subreddit name.
 
-## Support and feedback
+## Support
 
-Free to use. If it helps you, the popup has optional donation links (card, Buy Me a Coffee and Bitcoin). Suggestions and bug reports are welcome as a [GitHub issue](https://github.com/skydev1975-coder/FeedKeywordFilter/issues) on this repository.
+If you find Feed Keyword Filter useful, you can support development:
+
+- ☕ [Buy Me a Coffee](https://buymeacoffee.com/skydev1975n)
+- 💳 [Donate by card (Square)](https://square.link/u/V0XEInQx)
+- ₿ Bitcoin: `3KTYCLkBbWiJEiszsNtQheNNH8Gmxtk2LE`
+
+Bug reports and ideas are welcome as a [GitHub issue](https://github.com/skydev1975-coder/FeedKeywordFilter/issues).
 
 ## Privacy
 
