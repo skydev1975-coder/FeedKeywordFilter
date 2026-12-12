@@ -1,6 +1,8 @@
 # Feed Keyword Filter
 
-Hides posts and videos in your **Reddit** and **YouTube** feeds that mention keywords you choose (spoilers, a celebrity, a team, a topic you're tired of). Everything runs locally in your browser. Nothing is collected or sent anywhere.
+Hides posts and videos in your **Reddit** and **YouTube** feeds that mention keywords you choose (spoilers, a celebrity, a team, a topic you're tired of). Everything runs locally in your browser.
+
+**⭐ Pro ($2.99 once, yours forever):** hides AI slop posts and comments, and filters **X** and **LinkedIn** too.
 
 ## Demo
 
@@ -129,6 +131,17 @@ Options in the popup:
 - **On/off switch:** turns filtering on or off.
 - **Check for updates:** shows your version and checks GitHub for a newer release. Store installs update by themselves; this is mainly for copies installed from GitHub.
 
+### ⭐ Pro
+
+One payment of $2.99. No subscription. Click **Unlock Pro** in the popup.
+
+- **Hide AI slop:** hides posts and comments that read like AI-written filler ("In today's fast-paced world…", "Let's dive in", emoji lists, "Agree? 🚀"). Checked on your own computer, no AI service is used. Pick **Relaxed**, **Balanced** or **Strict**.
+- **Check comments too:** Reddit and YouTube comments.
+- **Also filter X and LinkedIn:** your keywords and the AI slop filter work there too.
+- **Copy my list / Paste a list:** back up your keywords or move them to another browser.
+
+Already paid on another browser or computer? Click **Already paid?** and use the same email.
+
 Matching is not case-sensitive. A multi-word keyword like "taylor swift" also matches "taylor-swift" and "taylorswift". With whole-word matching on, a keyword still matches when followed by a number or roman numeral, and when it starts a subreddit name.
 
 ## Support
@@ -143,7 +156,7 @@ Bug reports and ideas are welcome as a [GitHub issue](https://github.com/skydev1
 
 ## Privacy
 
-No data is collected, sold or shared. Your keywords and settings stay in your browser. See [PRIVACY.md](PRIVACY.md).
+No data is collected, sold or shared. Your keywords and settings stay in your browser. The Pro unlock asks extensionpay.com whether you paid; nothing else is sent. See [PRIVACY.md](PRIVACY.md).
 
 ## For developers: add more sites
 
@@ -151,6 +164,7 @@ Add the URL pattern to `content_scripts.matches` in `manifest.json` and, if need
 
 ## Changelog
 
+- **1.5.0:** ⭐ Pro unlock ($2.99 once): hide AI slop posts and comments (Relaxed / Balanced / Strict), filter X and LinkedIn, copy and paste your keyword list.
 - **1.4.8:** "Check for updates" button in the popup; "Send a suggestion" now opens GitHub Issues instead of email.
 - **1.4.7:** manifest description no longer uses a specific game as its example; removed a built-in keyword shortcut.
 - **1.4.6:** donation section simplified: removed the QR code, Cash App and Lightning links; added Buy Me a Coffee.
