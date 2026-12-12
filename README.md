@@ -12,7 +12,12 @@ Hides posts and videos in your **Reddit** and **YouTube** feeds that mention key
 
 ## Status
 
-Feed Keyword Filter is being submitted to the **Chrome Web Store** and **Firefox Add-ons**, with approval expected soon. Once it is approved, install it from the store with one click and it will update automatically. Until then, you can install it from this page using the steps below.
+Feed Keyword Filter is live. Install it with one click, and it updates by itself:
+
+- **Chrome, Edge, Brave, Opera, Vivaldi:** [Chrome Web Store](https://chromewebstore.google.com/detail/mmocdogggbciockbooliifneojaoilmb)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/addon/feed-keyword-filter/)
+
+The steps below are only for installing from this page instead, for example to try the newest version before the stores have it.
 
 ## Supported browsers and sites
 
