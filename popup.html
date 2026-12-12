@@ -31,6 +31,37 @@
     <label class="check"><input type="checkbox" id="wholeWord"> Match whole words only</label>
   </div>
 
+  <section id="pro" class="pro">
+    <div class="pro-head"><b>&#11088; Pro</b><span id="proBadge" class="badge" hidden>Unlocked</span></div>
+    <div id="proLocked">
+      <p class="hint">Hide AI slop posts and comments, filter X and LinkedIn too, and back up your list.</p>
+      <div class="pro-row">
+        <button id="buyPro" type="button">Unlock Pro &ndash; $2.99 once</button>
+        <button id="restorePro" type="button" class="ghost">Already paid?</button>
+      </div>
+    </div>
+    <div id="proOn" hidden>
+      <label class="check"><input type="checkbox" id="slopOn"> Hide AI slop</label>
+      <label class="inline">Strength
+        <select id="slopLevel">
+          <option value="relaxed">Relaxed (only obvious)</option>
+          <option value="balanced">Balanced</option>
+          <option value="strict">Strict (catches more)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="slopComments"> Check comments too</label>
+      <label class="check"><input type="checkbox" id="moreSites"> Also filter X and LinkedIn</label>
+      <div class="pro-row">
+        <button id="copyList" type="button" class="ghost">Copy my list</button>
+        <button id="pasteList" type="button" class="ghost">Paste a list</button>
+      </div>
+      <div id="pasteBox" hidden>
+        <textarea id="pasteText" rows="3" placeholder="Paste keywords, one per line or with commas"></textarea>
+        <button id="pasteAdd" type="button">Add these</button>
+      </div>
+    </div>
+  </section>
+
   <footer id="count"></footer>
 
   <div class="update">
@@ -54,6 +85,7 @@
       <div class="addr"><code id="btcAddr"></code><button id="copyBtc" type="button">Copy</button></div>
     </div>
   </section>
+  <script src="ExtPay.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

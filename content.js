@@ -15,13 +15,29 @@
       'faceplate-tracker[source="search"]'
     ]
   };
+  // Pro: extra sites. Only used when Pro is unlocked and "Also filter X and LinkedIn" is on.
+  const PRO_SITES = {
+    'x.com': ['article[data-testid="tweet"]'],
+    'twitter.com': ['article[data-testid="tweet"]'],
+    'linkedin.com': ['div[data-urn^="urn:li:activity"]', '.feed-shared-update-v2']
+  };
+  // Pro: comments, checked for AI slop only (each comment on its own).
+  const COMMENTS = {
+    'reddit.com': 'shreddit-comment div[slot="comment"]',
+    'youtube.com': 'ytd-comment-view-model #content-text, ytd-comment-renderer #content-text'
+  };
   const GENERIC = ['article', '[role="article"]'];
 
   const host = location.hostname.replace(/^www\./, '');
-  const siteKey = Object.keys(SITES).find(k => host === k || host.endsWith('.' + k));
-  const selector = (SITES[siteKey] || []).concat(GENERIC).join(',');
+  const onHost = k => host === k || host.endsWith('.' + k);
+  const siteKey = Object.keys(SITES).find(onHost);
+  const proSiteKey = Object.keys(PRO_SITES).find(onHost);
+  const isProSite = !siteKey && !!proSiteKey;
+  const selector = (SITES[siteKey] || PRO_SITES[proSiteKey] || []).concat(GENERIC).join(',');
 
-  const DEFAULTS = { keywords: [], enabled: true, mode: 'hide', wholeWord: true };
+  const DEFAULTS = { keywords: [], enabled: true, mode: 'hide', wholeWord: true,
+    proPaid: false, slopOn: true, slopLevel: 'balanced', slopComments: true, moreSites: true };
+  const SLOP_LIMIT = { relaxed: 10, balanced: 7, strict: 5 };
   let settings = { ...DEFAULTS };
   let regex = null;
   let cache = new WeakMap();
@@ -70,6 +86,7 @@
     document.querySelectorAll('[data-fkf]').forEach(el => {
       el.removeAttribute('data-fkf');
       el.removeAttribute('data-fkf-kw');
+      el.removeAttribute('data-fkf-why');
     });
     cache = new WeakMap();
     revealed = new WeakSet();
@@ -110,8 +127,56 @@
     return [...items];
   }
 
+  const slopActive = () => settings.proPaid && settings.slopOn && typeof FKFSlop !== 'undefined';
+
+  // Decide what to do with one item: returns the reason to filter it, or null.
+  function verdict(text) {
+    const m = regex ? regex.exec(text) : null;
+    if (m) return { why: 'kw', label: m[0].slice(0, 40) };
+    if (slopActive() && FKFSlop.score(text) >= (SLOP_LIMIT[settings.slopLevel] || 7)) {
+      return { why: 'slop', label: 'AI slop' };
+    }
+    return null;
+  }
+
+  function mark(target, v) {
+    let changed = target.getAttribute('data-fkf') !== settings.mode;
+    target.setAttribute('data-fkf', settings.mode);
+    target.setAttribute('data-fkf-kw', v.label);
+    target.setAttribute('data-fkf-why', v.why);
+    return changed;
+  }
+  function unmark(el) {
+    const had = el.hasAttribute('data-fkf');
+    el.removeAttribute('data-fkf');
+    el.removeAttribute('data-fkf-kw');
+    el.removeAttribute('data-fkf-why');
+    return had;
+  }
+
+  function scanComments() {
+    const sel = COMMENTS[siteKey];
+    if (!sel || !slopActive() || !settings.slopComments) return false;
+    let changed = false;
+    document.querySelectorAll(sel).forEach(body => {
+      const target = body.closest('ytd-comment-view-model, ytd-comment-renderer') || body;
+      if (revealed.has(target)) return;
+      const text = body.textContent || '';
+      if (cache.get(body) === text.length) return;
+      cache.set(body, text.length);
+      if (FKFSlop.score(text) >= (SLOP_LIMIT[settings.slopLevel] || 7)) {
+        changed = mark(target, { why: 'slop', label: 'AI slop' }) || changed;
+      } else if (target.getAttribute('data-fkf-why') === 'slop') {
+        changed = unmark(target) || changed;
+      }
+    });
+    return changed;
+  }
+
   function scan() {
-    if (!settings.enabled || !regex) return;
+    if (!settings.enabled) return;
+    if (isProSite && !(settings.proPaid && settings.moreSites)) return;
+    if (!regex && !slopActive()) return;
     const els = [...document.querySelectorAll(selector)];
     if (siteKey === 'reddit.com') els.push(...redditLooseItems());
     let changed = false;
@@ -122,18 +187,15 @@
       const text = textOf(el);
       if (cache.get(el) === text.length) return; // unchanged since last check
       cache.set(el, text.length);
-      const m = regex.exec(text);
-      if (m) {
+      const v = verdict(text);
+      if (v) {
         if (target.parentElement && target.parentElement.closest('[data-fkf]')) return;
-        if (target.getAttribute('data-fkf') !== settings.mode) changed = true;
-        target.setAttribute('data-fkf', settings.mode);
-        target.setAttribute('data-fkf-kw', m[0].slice(0, 40));
+        changed = mark(target, v) || changed;
       } else if (target === el) {
-        if (el.hasAttribute('data-fkf')) changed = true;
-        el.removeAttribute('data-fkf');
-        el.removeAttribute('data-fkf-kw');
+        changed = unmark(el) || changed;
       }
     });
+    changed = scanComments() || changed;
     // Hiding posts changes page height. Tell the site once, after the batch, so
     // sticky/viewport-sized parts (like the left nav) re-measure themselves.
     if (changed) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
@@ -177,7 +239,10 @@
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg && msg.type === 'getCount') {
-      sendResponse({ count: document.querySelectorAll('[data-fkf]').length });
+      sendResponse({
+        count: document.querySelectorAll('[data-fkf]').length,
+        slop: document.querySelectorAll('[data-fkf-why="slop"]').length
+      });
     }
   });
 

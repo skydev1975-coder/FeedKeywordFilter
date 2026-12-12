@@ -49,3 +49,17 @@ button.ghost { background:var(--chip); color:var(--fg); padding:4px 10px; font-s
 button.ghost:disabled { opacity:.6; cursor:default; }
 .upd-msg { margin-top:4px; }
 .upd-msg a { color:var(--accent); font-weight:600; }
+
+.pro { margin-top:12px; padding:10px; border:1px solid var(--line); border-radius:9px; }
+.pro-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+.badge { background:#2f9e6a; color:#fff; border-radius:999px; padding:1px 8px; font-size:11px; }
+.pro-row { display:flex; gap:6px; margin-top:8px; }
+.pro-row button { flex:1; }
+#proOn { display:grid; gap:6px; }
+#proOn[hidden] { display:none; }
+label.check { display:flex; align-items:center; gap:6px; }
+label.inline { display:flex; align-items:center; gap:8px; }
+label.inline select { flex:1; }
+#pasteBox { display:grid; gap:6px; }
+#pasteBox[hidden] { display:none; }
+textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--fg); font:inherit; resize:vertical; }
