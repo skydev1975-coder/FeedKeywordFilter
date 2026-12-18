@@ -1,5 +1,7 @@
 # Feed Keyword Filter
 
+<a href="https://antiripple.github.io/apps/feed-keyword-filter.html"><img src="docs/cover.jpg" alt="Feed Keyword Filter" width="100%"></a>
+
 Hides posts and videos in your **Reddit** and **YouTube** feeds that mention keywords you choose (spoilers, a celebrity, a team, a topic you're tired of). Everything runs locally in your browser.
 
 **⭐ Pro ($2.99 once, yours forever):** hides AI slop posts and comments, and filters **X** and **LinkedIn** too.
