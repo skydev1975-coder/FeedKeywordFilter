@@ -1,3 +1,10 @@
+// Full-screen layout on Firefox for Android (see popup.css).
+try {
+  chrome.runtime.getPlatformInfo(info => {
+    if (info && info.os === 'android') document.documentElement.classList.add('android');
+  });
+} catch (e) { /* not available: keep the desktop layout */ }
+
 // ---- Developer links (edit here before publishing) -------------------------
 const CONFIG = {
   feedbackUrl: 'https://github.com/skydev1975-coder/FeedKeywordFilter/issues/new',   // where suggestions go (GitHub Issues)

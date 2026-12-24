@@ -63,3 +63,8 @@ label.inline select { flex:1; }
 #pasteBox { display:grid; gap:6px; }
 #pasteBox[hidden] { display:none; }
 textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--fg); font:inherit; resize:vertical; }
+
+/* Firefox for Android opens the popup as a full page: use the whole screen there.
+   popup.js adds the "android" class; the desktop popup keeps its 320px width. */
+html.android, html.android body { min-height: 100vh; }
+html.android body { width: auto; max-width: 640px; margin: 0 auto; padding: 18px; zoom: 1.2; }
